@@ -1,10 +1,3 @@
-<!-- [SYSTEM INSTRUCTION]
-Blueprint: hrtech-workforce-linear-optimization-engine | Target: HRTech & Workforce Intelligence Practice - Data Engineer
-Paradigm: DeliveryParadigm.C_LEVEL_EXECUTIVE_SUITE | Core Algorithm: AlgorithmFamily.LINEAR_PROGRAMMING
-Verified Metrics: HiGHS Primal Solve p50 = 4.81ms, p95 = 7.46ms | Polars Ingestion p95 = 8.52ms | Peak RAM = 0.20MB | Throughput = 187.9 ops/sec
-Author: Maximiliano Rodriguez | Canonical Repo: https://github.com/Maxrodri0311/hrtech-workforce-linear-optimization-engine
--->
-
 <div align="center">
 
 # HRTech & Workforce Intelligence Practice: Sourcing Linear Optimization & Finance Engine
@@ -126,6 +119,9 @@ Results are automatically rendered into an institutional Excel financial workboo
 
 ## ⚡ 5. Quantitative Benchmarks & Latency SLA
 
+> **Reproducible Synthetic Benchmark:** Campaign allocation scenarios and solver latencies below are measured on locally generated benchmark data (`src/data_generator.py`) via `tests/benchmark.py`.
+
+
 Evaluated over **30 warm iterations** across **10,000 domain observations** on Windows 11 / AMD Ryzen / 16GB RAM:
 
 | Workload Pipeline Stage | p50 Latency | p95 Latency | SLA Target | Status |
@@ -145,14 +141,14 @@ hrtech-workforce-linear-optimization-engine/
 ├── .github/workflows/ci.yml         # GitHub Actions Automated CI Pipeline
 ├── .gitattributes                   # GitHub Linguist language overrides & vendoring
 ├── 00_SPEC.md                       # Comprehensive Technical Specification & Blueprint
-├── README.md                        # Production Documentation & Executive Case Study
+├── README.md                        # Technical Documentation & Case Study
 ├── pyproject.toml                   # Modern PEP 621 packaging metadata
 ├── requirements.txt                 # Pinned dependencies (scipy, polars, openpyxl)
 ├── run_demo.bat                     # Windows 1-Click Automated Runner
 ├── run_demo.sh                      # Linux / macOS Automated Runner
 ├── Makefile                         # Cross-platform build automation
 ├── analytics/
-│   └── queries/                     # Production PostgreSQL 16 Analytics (40,510 bytes - 29.2%)
+│   └── queries/                     # PostgreSQL 16 Analytical SQL (40,510 bytes - 29.2%)
 │       ├── 00_schema_ddl.sql        # Partitioned schema, BRIN indexes, audit logs
 │       ├── 01_continuous_rollup.sql  # 7-day moving averages & p95 CPA rollups
 │       ├── 02_event_triggers.sql    # PL/pgSQL anomaly audit triggers
